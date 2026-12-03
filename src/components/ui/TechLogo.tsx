@@ -53,6 +53,7 @@ const BRAND_SLUGS: Record<string, string> = {
   leetcode: 'leetcode',
   hackerrank: 'hackerrank',
   'google cloud': 'googlecloud',
+  googlecloud: 'googlecloud',
 };
 
 export function isBrand(name: string): boolean {
@@ -130,6 +131,27 @@ export function TechLogo({ name, size = 24, className = '', color }: TechLogoPro
           <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
           <line x1="8" y1="2" x2="8" y2="18" />
           <line x1="16" y1="6" x2="16" y2="22" />
+        </>
+      ) : key.includes('aibuilders') || key.includes('mvjce') ? (
+        <>
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </>
+      ) : key.includes('education') ? (
+        <>
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+          <path d="M6 12v5c3 3 9 3 12 0v-5" />
+        </>
+      ) : key.includes('microsoft') ? (
+        <>
+          <rect x="3" y="3" width="8" height="8" rx="1" />
+          <rect x="13" y="3" width="8" height="8" rx="1" />
+          <rect x="3" y="13" width="8" height="8" rx="1" />
+          <rect x="13" y="13" width="8" height="8" rx="1" />
         </>
       ) : (
         <>

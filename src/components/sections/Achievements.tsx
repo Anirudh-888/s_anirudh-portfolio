@@ -10,7 +10,15 @@ function easeOutQuart(x: number): number {
   return 1 - Math.pow(1 - x, 4);
 }
 
-function CounterNumber({ targetValue, suffix }: { targetValue: number; suffix: string }) {
+function CounterNumber({
+  prefix = '',
+  targetValue,
+  suffix,
+}: {
+  prefix?: string;
+  targetValue: number;
+  suffix: string;
+}) {
   const [val, setVal] = useState(0);
   const [containerRef, isInView] = useInView({ threshold: 0.1, triggerOnce: true });
 
@@ -38,7 +46,11 @@ function CounterNumber({ targetValue, suffix }: { targetValue: number; suffix: s
   }, [isInView, targetValue]);
 
   return (
-    <div ref={containerRef} className="font-bold text-4xl sm:text-5xl md:text-6xl text-[var(--ink)] tracking-tight">
+    <div
+      ref={containerRef}
+      className="font-bold text-3xl sm:text-4xl md:text-[2.75rem] leading-none text-[var(--ink)] tracking-tight whitespace-nowrap tabular-nums"
+    >
+      {prefix}
       {val}
       {suffix}
     </div>
@@ -78,7 +90,7 @@ export function Achievements() {
       id="achievements"
       ref={outerWrapperRef}
       className="relative w-full bg-[var(--paper)] border-t border-[var(--line)]"
-      style={{ height: 'calc(100svh + 1600px)' }}
+      style={{ height: 'calc(100svh + 1900px)' }}
     >
       {/* Pinned Sticky 100svh Viewport */}
       <div className="sticky top-0 h-[100svh] w-full flex flex-col justify-between py-8 sm:py-12 overflow-hidden">
@@ -118,29 +130,29 @@ export function Achievements() {
               transform: `translateX(calc(-${scrollProgress} * (100% - 100vw + 96px)))`,
             }}
           >
-            {ACHIEVEMENTS.map((item, idx) => (
+            {ACHIEVEMENTS.map((item) => (
               <div
                 key={item.index}
-                className="w-[clamp(320px,38vw,520px)] h-[clamp(270px,36vh,320px)] card-surface p-7 sm:p-8 flex flex-col justify-between rounded-[28px] shrink-0 relative transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                className="w-[clamp(320px,42vw,540px)] min-h-[280px] h-[clamp(280px,38vh,330px)] card-surface p-6 sm:p-8 flex flex-col justify-between rounded-[28px] shrink-0 relative overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
               >
-                {/* Top: 72px Logo Tile with Brand-Tint Glow & Index */}
-                <div className="flex items-center justify-between">
-                  <div className="relative w-16 h-16 rounded-2xl bg-[var(--paper)] flex items-center justify-center border border-[var(--line)]">
+                {/* Top: 64px Logo Tile with Brand-Tint Glow & Index */}
+                <div className="flex items-center justify-between gap-4">
+                  <div className="relative w-16 h-16 rounded-2xl bg-[var(--paper)] flex items-center justify-center border border-[var(--line)] shrink-0">
                     <div className="absolute inset-0 rounded-2xl bg-black/[0.03] blur-sm" />
                     <TechLogo name={item.logo} size={36} />
                   </div>
-                  <span className="font-mono text-xs text-[var(--faint)]">
+                  <span className="font-mono text-xs text-[var(--faint)] shrink-0">
                     {item.index} / {ACHIEVEMENTS.length.toString().padStart(2, '0')}
                   </span>
                 </div>
 
-                {/* Bottom Left: Title, Description & Date */}
-                <div className="flex items-end justify-between gap-4 border-t border-[var(--line)] pt-4 mt-auto">
-                  <div className="max-w-[65%]">
-                    <div className="font-mono text-xs text-[var(--mute)] mb-1">
+                {/* Bottom: Left (Title & Description) + Right (Counting Number) */}
+                <div className="flex items-end justify-between gap-4 border-t border-[var(--line)] pt-4 mt-auto min-w-0">
+                  <div className="flex-1 min-w-0 pr-2">
+                    <div className="font-mono text-[11px] text-[var(--mute)] mb-1 truncate">
                       {item.platform} • {item.date}
                     </div>
-                    <h3 className="font-bold text-base sm:text-lg text-[var(--ink)] tracking-tight line-clamp-1">
+                    <h3 className="font-bold text-base sm:text-lg text-[var(--ink)] tracking-tight leading-snug line-clamp-2">
                       {item.title}
                     </h3>
                     <p className="text-xs text-[var(--ink-2)] line-clamp-2 mt-1 font-normal">
@@ -149,12 +161,13 @@ export function Achievements() {
                   </div>
 
                   {/* Bottom Right: Counting Number */}
-                  <div className="text-right shrink-0">
+                  <div className="text-right shrink-0 max-w-[42%]">
                     <CounterNumber
+                      prefix={item.metricPrefix}
                       targetValue={item.metricValue}
                       suffix={item.metricSuffix}
                     />
-                    <div className="font-mono text-[10px] text-[var(--faint)] uppercase mt-0.5">
+                    <div className="font-mono text-[10px] text-[var(--faint)] uppercase mt-1 truncate">
                       {item.metric}
                     </div>
                   </div>
